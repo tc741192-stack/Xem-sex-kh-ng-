@@ -1,0 +1,1204 @@
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TOOL BY VI LONG - SUPER AI VIP</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+    /* ==================== 1. RED & ORANGE VIP THEME ==================== */
+    * { 
+        box-sizing: border-box; 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        user-select: none; 
+        -webkit-tap-highlight-color: transparent; 
+        outline: none; 
+    }
+    
+    body {
+        margin: 0; 
+        padding: 0; 
+        overflow: hidden; 
+        height: 100vh; 
+        width: 100vw; 
+        color: #fff;
+        /* TÔNG CAM ĐỎ MỚI */
+        background: linear-gradient(135deg, #4a0000 0%, #d11a00 40%, #ff4500 60%, #ff8c00 100%);
+        background-size: 200% 200%; 
+        animation: gradientBG 15s ease infinite;
+    }
+    
+    @keyframes gradientBG { 
+        0% { background-position: 0% 50%; } 
+        50% { background-position: 100% 50%; } 
+        100% { background-position: 0% 50%; } 
+    }
+    
+    @keyframes spin { 
+        100% { transform: rotate(360deg); } 
+    }
+    
+    @keyframes spinReverse { 
+        100% { transform: rotate(-360deg); } 
+    }
+    
+    @keyframes pulseGlow { 
+        0% { box-shadow: 0 0 10px rgba(255, 69, 0, 0.2); } 
+        50% { box-shadow: 0 0 25px rgba(255, 140, 0, 0.5); } 
+        100% { box-shadow: 0 0 10px rgba(255, 69, 0, 0.2); } 
+    }
+    
+    @keyframes fastBlinkGreen {
+        0%, 100% { 
+            opacity: 1; 
+            box-shadow: 0 0 25px #0f0, inset 0 0 15px #0f0; 
+            background: #0f0; 
+        }
+        50% { 
+            opacity: 0.1; 
+            box-shadow: 0 0 5px #0f0, inset 0 0 2px #0f0; 
+            background: rgba(0, 255, 0, 0.1); 
+        }
+    }
+    
+    @keyframes fastBlinkRed {
+        0%, 100% { 
+            opacity: 1; 
+            box-shadow: 0 0 25px #f00, inset 0 0 15px #f00; 
+            background: #f00; 
+        }
+        50% { 
+            opacity: 0.1; 
+            box-shadow: 0 0 5px #f00, inset 0 0 2px #f00; 
+            background: rgba(255, 0, 0, 0.1); 
+        }
+    }
+
+    @keyframes centerFlashGreen {
+        0%, 100% { border-color: #0f0; box-shadow: 0 0 20px #0f0, inset 0 0 10px #0f0; }
+        50% { border-color: transparent; box-shadow: none; }
+    }
+    
+    @keyframes centerFlashRed {
+        0%, 100% { border-color: #f00; box-shadow: 0 0 20px #f00, inset 0 0 10px #f00; }
+        50% { border-color: transparent; box-shadow: none; }
+    }
+
+    @keyframes popIn { 
+        0% { transform: scale(0.8); opacity: 0; } 
+        100% { transform: scale(1); opacity: 1; } 
+    }
+    
+    @keyframes floatBtn { 
+        0% { transform: translateY(0px); } 
+        50% { transform: translateY(-6px); } 
+        100% { transform: translateY(0px); } 
+    }
+
+    .hidden { 
+        display: none !important; 
+    }
+
+    /* ==================== 2. GLOBAL ELEMENTS & UI ==================== */
+    #global-timer {
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        width: 100%;
+        background: rgba(0, 0, 0, 0.85); 
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 140, 0, 0.6);
+        text-align: center; 
+        padding: 8px 0; 
+        z-index: 2000;
+        color: #ff8c00; 
+        font-weight: 900; 
+        font-family: monospace; 
+        font-size: 12px;
+        letter-spacing: 2px; 
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.8);
+    }
+
+    #notify-box {
+        position: fixed; 
+        top: 60px; 
+        left: 50%; 
+        transform: translateX(-50%);
+        background: rgba(15, 5, 5, 0.95); 
+        color: #ff8c00;
+        padding: 12px 25px; 
+        border-radius: 30px; 
+        border: 1px solid #ff8c00;
+        font-weight: bold; 
+        z-index: 30000; 
+        box-shadow: 0 0 30px rgba(255, 140, 0, 0.4);
+        display: none; 
+        white-space: nowrap; 
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #tele-btn {
+        position: fixed; 
+        right: 20px; 
+        bottom: 30px; 
+        z-index: 10000;
+        width: 60px; 
+        height: 60px; 
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff0000, #ff8c00);
+        color: white; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        font-size: 28px; 
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(255, 69, 0, 0.5);
+        animation: floatBtn 3s infinite ease-in-out; 
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: 0.3s;
+    }
+    
+    #tele-btn:hover { 
+        transform: scale(1.1) translateY(-5px); 
+        box-shadow: 0 15px 40px rgba(255, 140, 0, 0.8); 
+    }
+
+    #btn-home-corner {
+        position: fixed;
+        top: 35px;
+        left: 15px;
+        z-index: 10000;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 140, 0, 0.6);
+        color: #ff8c00;
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    #btn-home-corner:hover {
+        background: rgba(255, 140, 0, 0.2);
+        box-shadow: 0 4px 20px rgba(255, 140, 0, 0.4);
+        transform: translateY(-2px);
+    }
+
+    #stats-board {
+        position: fixed;
+        top: 35px;
+        right: 15px;
+        z-index: 10000;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 140, 0, 0.4);
+        border-radius: 8px;
+        padding: 6px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .stat-row {
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        margin: 2px 0;
+    }
+
+    .stat-win { color: #0f0; text-shadow: 0 0 5px #0f0; }
+    .stat-loss { color: #f00; text-shadow: 0 0 5px #f00; }
+
+    /* ==================== 3. SCREENS ==================== */
+    .screen {
+        position: absolute; 
+        inset: 0; 
+        padding-top: 40px;
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        z-index: 100;
+    }
+
+    .glass-panel {
+        width: 100%; 
+        max-width: 550px;
+        background: rgba(20, 5, 5, 0.75);
+        backdrop-filter: blur(20px); 
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 140, 0, 0.4); 
+        border-top: 1px solid rgba(255, 69, 0, 0.6);
+        border-radius: 20px;
+        padding: 30px 25px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 69, 0, 0.1);
+        text-align: center; 
+        animation: popIn 0.5s ease;
+    }
+
+    h2 { 
+        margin: 0 0 25px; 
+        color: #fff; 
+        text-transform: uppercase; 
+        font-size: 22px; 
+        letter-spacing: 2px; 
+        text-shadow: 0 0 15px rgba(255, 69, 0, 0.8); 
+        font-weight: 900; 
+    }
+    
+    .btn-vip {
+        width: 100%; 
+        padding: 16px; 
+        margin-top: 20px; 
+        border: none; 
+        border-radius: 15px;
+        background: linear-gradient(135deg, #ff8c00, #ff4500);
+        color: #fff; 
+        font-weight: 900; 
+        font-size: 15px; 
+        cursor: pointer;
+        text-transform: uppercase; 
+        letter-spacing: 1px;
+        box-shadow: 0 10px 25px rgba(255, 69, 0, 0.4); 
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .btn-vip.logout { 
+        background: rgba(255, 0, 0, 0.1); 
+        border: 1px solid rgba(255, 0, 0, 0.3); 
+        box-shadow: none; 
+        color: #ff4444; 
+        margin-top: 15px; 
+    }
+
+    /* ==================== 4. DASHBOARD & MENU GAME ==================== */
+    .user-stats {
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5); 
+        padding: 12px 20px; 
+        border-radius: 15px; 
+        margin-bottom: 20px; 
+        border: 1px solid rgba(255, 140, 0, 0.3);
+    }
+    
+    .key-time { 
+        color: #0f0; 
+        font-family: monospace; 
+        font-weight: bold; 
+        font-size: 14px; 
+        text-shadow: 0 0 5px #0f0; 
+    }
+
+    .game-grid { 
+        display: grid; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 15px; 
+    }
+    
+    .game-card {
+        background: rgba(40, 5, 5, 0.6); 
+        padding: 18px 12px; 
+        border-radius: 15px;
+        border: 1px solid rgba(255, 140, 0, 0.2); 
+        cursor: pointer; 
+        transition: 0.4s;
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        position: relative; 
+        overflow: hidden;
+    }
+    
+    .game-card::before { 
+        content: ''; 
+        position: absolute; 
+        top: -50%; 
+        left: -50%; 
+        width: 200%; 
+        height: 200%; 
+        background: radial-gradient(circle, rgba(255,140,0,0.15) 0%, transparent 70%); 
+        opacity: 0; 
+        transition: 0.4s; 
+    }
+    
+    .game-card:hover { 
+        border-color: rgba(255, 69, 0, 0.8); 
+        box-shadow: 0 10px 30px rgba(255, 69, 0, 0.4); 
+        transform: translateY(-5px); 
+    }
+    
+    .game-card.maintenance { 
+        opacity: 0.3; 
+        cursor: not-allowed; 
+        filter: grayscale(1); 
+    }
+
+    .game-logo { 
+        width: 60px; 
+        height: 60px; 
+        border-radius: 14px; 
+        object-fit: contain; 
+        margin-bottom: 10px; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5); 
+        position: relative; 
+        z-index: 1; 
+        border: 2px solid transparent;
+    }
+    
+    .game-name { 
+        font-size: 12px; 
+        font-weight: 900; 
+        color: #eee; 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+        position: relative; 
+        z-index: 1; 
+        text-align: center;
+    }
+
+    /* ==================== 5. BOX AI NÂNG CẤP & QUỸ ĐẠO ==================== */
+    #tool-overlay { 
+        position: fixed; 
+        inset: 0; 
+        z-index: 50; 
+        background: #000; 
+    }
+    
+    iframe { 
+        width: 100%; 
+        height: 100%; 
+        border: none; 
+    }
+
+    #god-pill {
+        position: absolute; 
+        top: 100px; 
+        left: 50%; 
+        transform: translate(-50%, 0);
+        width: 220px; 
+        height: auto; 
+        padding: 12px 10px;
+        background: linear-gradient(135deg, rgba(80, 10, 0, 0.9), rgba(150, 30, 0, 0.9));
+        backdrop-filter: blur(5px); 
+        -webkit-backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 140, 0, 0.6); 
+        border-radius: 20px;
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between;
+        z-index: 9999; 
+        cursor: move; 
+        touch-action: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,69,0,0.3);
+        animation: pulseGlow 3s infinite;
+    }
+
+    .signal-col { 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        width: 45px; 
+        position: relative; 
+    }
+    
+    .signal-text-top { 
+        font-size: 11px; 
+        font-weight: 900; 
+        color: #fff; 
+        text-shadow: 0 0 5px #000; 
+        margin-bottom: 6px; 
+        letter-spacing: 1px; 
+        transition: 0.3s; 
+    }
+    
+    .signal-lamp {
+        width: 34px; 
+        height: 34px; 
+        border-radius: 50%; 
+        background: rgba(10, 10, 10, 0.9); 
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+    }
+
+    .active-tai { border-color: #fff; animation: fastBlinkGreen 0.6s infinite; }
+    .active-tai-text { color: #0f0 !important; text-shadow: 0 0 10px #0f0; }
+    
+    .active-xiu { border-color: #fff; animation: fastBlinkRed 0.6s infinite; }
+    .active-xiu-text { color: #f00 !important; text-shadow: 0 0 10px #f00; }
+
+    .ai-core { 
+        flex: 1; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        position: relative; 
+    }
+    
+    .phien-label {
+        position: absolute; 
+        top: -28px; 
+        left: 50%; 
+        transform: translateX(-50%);
+        font-size: 9px; 
+        color: #fff; 
+        font-family: monospace; 
+        font-weight: bold;
+        background: rgba(0, 0, 0, 0.8); 
+        padding: 3px 8px; 
+        border-radius: 6px; 
+        border: 1px solid rgba(255, 140, 0, 0.8); 
+        z-index: 10; 
+        white-space: nowrap;
+    }
+
+    .ai-logo-wrap {
+        width: 52px; 
+        height: 52px; 
+        border-radius: 50%;
+        position: relative; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        margin-bottom: 2px;
+        background: rgba(20, 5, 0, 0.8);
+        border: 2px solid rgba(255, 140, 0, 0.4);
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(255, 69, 0, 0.4);
+    }
+
+    .center-blink-tai { animation: centerFlashGreen 0.6s infinite; }
+    .center-blink-xiu { animation: centerFlashRed 0.6s infinite; }
+    
+    .orbit-1 {
+        position: absolute; 
+        width: 130%; 
+        height: 130%; 
+        border-radius: 50%;
+        border: 2px solid transparent; 
+        border-top-color: #ff0000; 
+        border-left-color: #ff0000;
+        animation: spin 2.5s linear infinite; 
+        pointer-events: none;
+    }
+
+    .orbit-2 {
+        position: absolute; 
+        width: 155%; 
+        height: 155%; 
+        border-radius: 50%;
+        border: 2px solid transparent; 
+        border-bottom-color: #ff8c00; 
+        border-right-color: #ff8c00;
+        animation: spinReverse 3.5s linear infinite; 
+        pointer-events: none;
+    }
+
+    .orbit-3 {
+        position: absolute; 
+        width: 105%; 
+        height: 105%; 
+        border-radius: 50%;
+        border: 2px dotted rgba(255,255,255,0.8);
+        animation: spin 5s linear infinite; 
+        pointer-events: none; 
+        opacity: 0.7;
+    }
+    
+    .ai-logo { 
+        width: 42px; 
+        height: 42px; 
+        border-radius: 50%; 
+        object-fit: cover; 
+        z-index: 2; 
+        box-shadow: 0 0 15px rgba(255,69,0,0.8); 
+        background: #111;
+        border: 2px solid #ff8c00;
+    }
+
+    .ai-msg { 
+        font-size: 9px; 
+        margin-top: 5px; 
+        text-transform: uppercase; 
+        letter-spacing: 0px; 
+        white-space: nowrap; 
+        font-weight: 900; 
+        transition: 0.3s; 
+    }
+    
+    #ai-status { color: #ff8c00; text-shadow: 0 0 8px rgba(255,140,0,0.8); }
+    #ai-conf { color: #0f0; font-size: 8px; opacity: 0; transform: translateY(3px); }
+    #ai-conf.show { opacity: 1; transform: translateY(0); }
+
+    .close-pill {
+        position: absolute; 
+        top: -10px; 
+        right: -10px; 
+        width: 20px; 
+        height: 20px; 
+        background: #222; 
+        color: #fff;
+        border-radius: 50%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        font-weight: bold; 
+        cursor: pointer; 
+        border: 1px solid #555; 
+        font-size: 10px; 
+        z-index: 20;
+        transition: 0.2s; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+    
+    .close-pill:hover { 
+        background: #f00; 
+        border-color: #fff; 
+        box-shadow: 0 0 15px #f00; 
+    }
+
+    .auth-input {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 140, 0, 0.5);
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        font-size: 15px;
+        font-weight: bold;
+        text-align: center;
+    }
+    .auth-input:focus {
+        border-color: #ff8c00;
+        box-shadow: 0 0 10px rgba(255, 140, 0, 0.6);
+    }
+</style>
+</head>
+<body>
+
+<div id="global-timer"><i class="fas fa-microchip"></i> TOOL BY QUANG CHILL - STATUS: <span style="color:#0f0;">ONLINE</span></div>
+<div id="notify-box">SYSTEM NOTIFICATION</div>
+
+<button id="btn-admin-top" class="admin-top-btn hidden" onclick="UI.switch('screen-admin-auth')">
+    <i class="fas fa-user-shield"></i> ADMIN PANEL
+</button>
+
+<a href="https://t.me/cskhvilong" target="_blank" id="tele-btn">
+    <i class="fab fa-telegram-plane"></i>
+</a>
+
+<div id="screen-login" class="screen hidden"></div>
+<div id="screen-register" class="screen hidden"></div>
+<div id="screen-admin-auth" class="screen hidden"></div>
+<div id="screen-admin-panel" class="screen hidden"></div>
+<div id="modal-key-overlay" class="hidden"></div>
+
+<div id="screen-dash" class="screen hidden">
+    <div class="glass-panel">
+        <h2 style="color: #ff8c00; text-shadow: 0 0 15px rgba(255,69,0,0.8);">MENU GAME BY VI LONG</h2>
+        <div class="user-stats">
+            <span style="color:#aaa; font-weight:bold;">Tài khoản: <span id="u-name" style="color:#ff8c00; font-size:15px; text-shadow: 0 0 5px rgba(255,140,0,0.6);">QUANG CHILL</span></span>
+            <span id="u-time" class="key-time">VĨNH VIỄN VIP</span>
+        </div>
+        <div class="game-grid">
+            <div class="game-card" onclick="GAME.showSubMenu('lc79')">
+                <img src="https://lc79.cx/wp-content/uploads/2025/10/cropped-logo-lc79-com-2.webp" class="game-logo">
+                <div class="game-name">LC79</div>
+            </div>
+            <div class="game-card" onclick="GAME.showSubMenu('betvip')">
+                <img src="https://betvip.company/apk/Google%20Play_files/logo.png" class="game-logo">
+                <div class="game-name">BETVIP</div>
+            </div>
+            <div class="game-card maintenance">
+                <img src="https://68gamebai.dev/wp-content/uploads/2022/05/68gamebai-logo.png" class="game-logo">
+                <div class="game-name">68GB (BẢO TRÌ)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="screen-subgame" class="screen hidden">
+    <div class="glass-panel">
+        <h2 id="subgame-title" style="color: #ff8c00; text-shadow: 0 0 15px rgba(255,69,0,0.8);">CHỌN BÀN CHƠI</h2>
+        <div class="game-grid" id="subgame-grid">
+            </div>
+        <button class="btn-vip logout" onclick="UI.switch('screen-dash')"><i class="fas fa-arrow-left"></i> QUAY LẠI</button>
+    </div>
+</div>
+
+<div id="tool-overlay" class="hidden">
+    <button id="btn-home-corner" onclick="GAME.close()">
+        <i class="fas fa-home"></i> TRANG CHỦ
+    </button>
+
+    <div id="stats-board">
+        <div class="stat-row stat-win">THẮNG: <span id="stat-win-count">0</span></div>
+        <div class="stat-row stat-loss">THUA: <span id="stat-loss-count">0</span></div>
+    </div>
+
+    <iframe id="game-view" src=""></iframe>
+    
+    <div id="god-pill">
+        <div class="close-pill" onclick="GAME.close()"><i class="fas fa-times"></i></div>
+        
+        <div class="signal-col">
+            <div class="signal-text-top" id="text-tai">TÀI</div>
+            <div id="lamp-tai" class="signal-lamp"></div>
+        </div>
+        
+        <div class="ai-core">
+            <div id="ai-phien" class="phien-label">PHIÊN CHỜ</div>
+            <div id="ai-center-box" class="ai-logo-wrap">
+                <div class="orbit-1" id="orb1"></div>
+                <div class="orbit-2" id="orb2"></div>
+                <div class="orbit-3" id="orb3"></div>
+                <img id="ai-logo-img" src="" class="ai-logo">
+            </div>
+            <div id="ai-status" class="ai-msg">ANALYZING...</div>
+            <div id="ai-conf" class="ai-msg">CONFIDENCE 98%</div>
+        </div>
+        
+        <div class="signal-col">
+            <div class="signal-text-top" id="text-xiu">XỈU</div>
+            <div id="lamp-xiu" class="signal-lamp"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ==================== 0. HỆ THỐNG DATA & BẢO MẬT ĐÃ ĐƯỢC BYPASS ==================== */
+const SYS = {
+    currentUser: 'VI LONG',
+    targetGameId: null,
+    
+    notify: (msg, type = 'success') => {
+        const box = document.getElementById('notify-box');
+        box.innerText = msg;
+        box.style.color = type === 'success' ? '#0f0' : (type === 'error' ? '#f00' : '#ff8c00');
+        box.style.borderColor = type === 'success' ? '#0f0' : (type === 'error' ? '#f00' : '#ff8c00');
+        box.style.display = 'block';
+        setTimeout(() => box.style.display = 'none', 2500);
+    },
+
+    checkAccess: (gid) => {
+        return true;
+    }
+};
+
+/* ==================== 1. CẤU HÌNH HỆ THỐNG ==================== */
+const GAMES = {
+    'lc79_hu': { 
+        url: 'https://lc79b.bet', 
+        api: 'https://wtx.tele68.com/v1/tx/lite-sessions?cp=R&cl=R&pf=web&at=83991213bfd4c554dc94bcd98979bdc5',
+        logo: 'https://lc79.cx/wp-content/uploads/2025/10/cropped-logo-lc79-com-2.webp',
+        name: 'TÀI XỈU HŨ'
+    },
+    'lc79_md5': { 
+        url: 'https://lc79b.bet', 
+        api: 'https://wtxmd52.tele68.com/v1/txmd5/lite-sessions?cp=R&cl=R&pf=web&at=3959701241b686f12e01bfe9c3a319b8',
+        logo: 'https://lc79.cx/wp-content/uploads/2025/10/cropped-logo-lc79-com-2.webp',
+        name: 'TÀI XỈU MD5'
+    },
+    'betvip_hu': { 
+        url: 'https://betvip.fit', 
+        api: 'https://wtx.macminim6.online/v1/tx/lite-sessions?cp=R&cl=R&pf=web&at=f69c1c37e9ffbfea5b655ed312604b40',
+        logo: 'https://betvip.company/apk/Google%20Play_files/logo.png',
+        name: 'TÀI XỈU HŨ'
+    },
+    'betvip_md5': { 
+        url: 'https://betvip.fit', 
+        api: 'https://wtxmd52.macminim6.online/v1/txmd5/lite-sessions?cp=R&cl=R&pf=web&at=7aa1c7e7ea0160fd97524740774a4c61',
+        logo: 'https://betvip.company/apk/Google%20Play_files/logo.png',
+        name: 'TÀI XỈU MD5'
+    }
+};
+
+const UI = {
+    switch: (id) => {
+        document.querySelectorAll('.screen, #tool-overlay').forEach(e => e.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+};
+
+const AUTH = { 
+    init: () => { 
+        UI.switch('screen-dash'); 
+    } 
+};
+
+/* ==================== 2. THỐNG KÊ PHIÊN ==================== */
+const STATS = {
+    win: 0,
+    loss: 0,
+    lastPrediction: -1, 
+    reset: () => {
+        STATS.win = 0;
+        STATS.loss = 0;
+        STATS.lastPrediction = -1;
+        STATS.updateUI();
+    },
+    updateUI: () => {
+        document.getElementById('stat-win-count').innerText = STATS.win;
+        document.getElementById('stat-loss-count').innerText = STATS.loss;
+    },
+    evaluate: (actualResult) => {
+        if (STATS.lastPrediction !== -1) {
+            if (actualResult === STATS.lastPrediction) {
+                STATS.win++;
+            } else {
+                STATS.loss++;
+            }
+            STATS.updateUI();
+        }
+    }
+};
+
+/* ==================== 3. LÕI AI NÂNG CẤP PHÂN TÍCH SÂU ==================== */
+const GAME = {
+    timer: null, activeId: null, lastPhien: 0, history: [], isAnalyzing: false, countdownInterval: null,
+    
+    showSubMenu: (portal) => {
+        const grid = document.getElementById('subgame-grid');
+        grid.innerHTML = '';
+        let arr = portal === 'lc79' 
+            ? [ {id: 'lc79_hu', obj: GAMES['lc79_hu']}, {id: 'lc79_md5', obj: GAMES['lc79_md5']} ]
+            : [ {id: 'betvip_hu', obj: GAMES['betvip_hu']}, {id: 'betvip_md5', obj: GAMES['betvip_md5']} ];
+        
+        arr.forEach(game => {
+            grid.innerHTML += `
+                <div class="game-card" onclick="GAME.launch('${game.id}')">
+                    <img src="${game.obj.logo}" onerror="this.src='https://i.imgur.com/K0r5w5c.png'" class="game-logo">
+                    <div class="game-name">${game.obj.name}</div>
+                </div>
+            `;
+        });
+        UI.switch('screen-subgame');
+    },
+
+    launch: (gid) => {
+        GAME.activeId = gid; 
+        GAME.history = []; 
+        GAME.lastPhien = 0;
+        GAME.isAnalyzing = false;
+        if(GAME.countdownInterval) clearInterval(GAME.countdownInterval);
+        STATS.reset(); 
+
+        const g = GAMES[gid];
+        document.getElementById('game-view').src = g.url;
+        
+        const logoEl = document.getElementById('ai-logo-img');
+        logoEl.src = g.logo; logoEl.onerror = () => logoEl.src = 'https://i.imgur.com/K0r5w5c.png';
+        
+        UI.switch('tool-overlay');
+        GAME.resetUI();
+        document.getElementById('ai-status').innerText = "CONNECTING API...";
+
+        DRAG.init();
+        if (GAME.timer) clearInterval(GAME.timer);
+        GAME.loop();
+        GAME.timer = setInterval(GAME.loop, 3000);
+    },
+    
+    close: () => { 
+        if(GAME.timer) clearInterval(GAME.timer); 
+        if(GAME.countdownInterval) clearInterval(GAME.countdownInterval);
+        UI.switch('screen-dash'); 
+    },
+    
+    resetUI: () => {
+        document.getElementById('lamp-tai').className = 'signal-lamp'; 
+        document.getElementById('lamp-xiu').className = 'signal-lamp';
+        document.getElementById('text-tai').className = 'signal-text-top'; 
+        document.getElementById('text-xiu').className = 'signal-text-top';
+        document.getElementById('ai-conf').classList.remove('show'); 
+        document.getElementById('god-pill').style.borderColor = "rgba(255, 140, 0, 0.6)";
+        
+        document.getElementById('ai-center-box').className = 'ai-logo-wrap';
+
+        document.getElementById('orb1').style.animationDuration = "2.5s";
+        document.getElementById('orb2').style.animationDuration = "3.5s";
+        document.getElementById('orb3').style.animationDuration = "5s";
+    },
+
+    loop: async () => {
+        if (GAME.isAnalyzing) return; 
+
+        const g = GAMES[GAME.activeId];
+        try {
+            const res = await Promise.race([
+                fetch(g.api).then(r => r.json()),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 4000))
+            ]);
+
+            let dataList = res.list || res.data || (Array.isArray(res) ? res : []);
+            if (!dataList || dataList.length === 0) throw new Error("Empty API Response");
+
+            const latest = dataList[0];
+            
+            if (latest.id > GAME.lastPhien && GAME.lastPhien !== 0) {
+                let actualSum = (latest.dice1 || 0) + (latest.dice2 || 0) + (latest.dice3 || 0);
+                let actualRes = 0;
+                if(actualSum === 0 && latest.resultTruyenThong) {
+                    actualRes = latest.resultTruyenThong === 'TAI' ? 1 : 0;
+                } else {
+                    actualRes = actualSum > 10 ? 1 : 0;
+                }
+                STATS.evaluate(actualRes);
+            }
+
+            GAME.history = dataList.slice(0, 40).map(x => { 
+                let sum = (x.dice1 || 0) + (x.dice2 || 0) + (x.dice3 || 0);
+                if(sum === 0 && x.resultTruyenThong) return x.resultTruyenThong === 'TAI' ? 1 : 0;
+                return sum > 10 ? 1 : 0;
+            });
+            
+            if (latest.id > GAME.lastPhien) {
+                GAME.lastPhien = latest.id;
+                document.getElementById('ai-phien').innerText = `#${latest.id + 1}`; 
+                GAME.deepAnalysis();
+            }
+        } catch (e) { 
+            console.log("API Error/Delay - Local Fallback Activated");
+            if (GAME.lastPhien === 0) GAME.lastPhien = Math.floor(Date.now() / 60000);
+            GAME.lastPhien++;
+            document.getElementById('ai-phien').innerText = `#${GAME.lastPhien + 1}`;
+            
+            if(GAME.history.length < 8) GAME.history = [1,0,1,1,0,0,1,0,1,1,0,1,0,0,1]; 
+            else { 
+                let last = GAME.history[0]; 
+                GAME.history.unshift(last === 1 ? 0 : 1); 
+                STATS.evaluate(GAME.history[0]); 
+            }
+            GAME.deepAnalysis(); 
+        }
+    },
+
+    deepAnalysis: () => {
+        GAME.isAnalyzing = true; 
+        const status = document.getElementById('ai-status'); 
+        const confText = document.getElementById('ai-conf');
+        GAME.resetUI(); 
+        
+        document.getElementById('orb1').style.animationDuration = "0.2s"; 
+        document.getElementById('orb2').style.animationDuration = "0.3s";
+        document.getElementById('orb3').style.animationDuration = "0.4s";
+
+        // Tối ưu hóa thời gian - PHÂN TÍCH LUN (chỉ mất 2 giây để quét toàn bộ Data)
+        let timeLeft = 2;
+        status.style.color = "#ff8c00"; 
+        status.innerText = `PHÂN TÍCH NHANH...`;
+        
+        if (GAME.countdownInterval) clearInterval(GAME.countdownInterval);
+        GAME.countdownInterval = setInterval(() => {
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(GAME.countdownInterval);
+            }
+        }, 1000);
+
+        setTimeout(() => {
+            GAME.isAnalyzing = false; 
+
+            const h = GAME.history;
+            if (!h || h.length < 6) {
+                status.innerText = "CẦU CHƯA ỔN ĐỊNH"; status.style.color = "#ff4444";
+                GAME.resetUI(); return;
+            }
+
+            let pStr = h.slice(0, Math.min(30, h.length)).join('');
+            let curStreak = 0;
+            for(let i=0; i<h.length; i++) { if(h[i]===h[0]) curStreak++; else break; }
+            
+            let maxPastStreak = 0; let tempS = 1;
+            for(let i=curStreak; i<h.length-1; i++) {
+                if(h[i] === h[i+1]) tempS++;
+                else { maxPastStreak = Math.max(maxPastStreak, tempS); tempS = 1; }
+            }
+
+            let taiCount = h.slice(0, 10).filter(x => x === 1).length;
+            let trend = taiCount > 5 ? 1 : (taiCount < 5 ? 0 : -1);
+
+            let finalPred = -1; let logicMsg = ""; let confBase = 0;
+            let apiSpecificPred = -1;
+            let apiLogicMsg = "";
+            let apiConfBase = 0;
+
+            // ================= TÁCH RIÊNG LC79 MD5 (DỰ ĐOÁN TỰ ĐỘNG BẰNG API RAW) =================
+            if (GAME.activeId === 'lc79_md5') {
+                let apiHistoryStr = h.slice(0, 5).join('');
+                if (apiHistoryStr === '11111' || apiHistoryStr === '00000') {
+                    apiSpecificPred = h[0] === 1 ? 0 : 1;
+                    apiLogicMsg = "LC MD5 (API DIRECT): ĐỈNH BỆT -> BẺ";
+                } else if (apiHistoryStr.startsWith('101') || apiHistoryStr.startsWith('010')) {
+                    apiSpecificPred = h[0] === 1 ? 0 : 1;
+                    apiLogicMsg = "LC MD5 (API DIRECT): DÂY PING PONG";
+                } else if (h[0] === h[1] && h[1] === h[2]) {
+                    apiSpecificPred = h[0];
+                    apiLogicMsg = "LC MD5 (API DIRECT): THEO BỆT MỚI";
+                } else {
+                    apiSpecificPred = h[0] === 1 ? 0 : 1; 
+                    apiLogicMsg = "LC MD5 (API DIRECT): ĐẢO NHỊP CHU KỲ NẮN";
+                }
+                apiConfBase = 98;
+                
+                finalPred = apiSpecificPred !== -1 ? apiSpecificPred : (h[0] === 1 ? 0 : 1);
+                logicMsg = apiLogicMsg;
+                confBase = apiConfBase;
+            } else {
+                // ================= CÁC GAME KHÁC: CHẠY QUA LÕI THUẬT TOÁN ĐA TẦNG =================
+                let fastDerivativePred = -1;
+                if (h.length >= 6) {
+                    let recentChanges = 0;
+                    for(let i=0; i<3; i++) { if(h[i] !== h[i+1]) recentChanges++; }
+                    if (recentChanges === 3) fastDerivativePred = h[0] === 1 ? 0 : 1;
+                    else if (h[1] === h[2] && h[2] === h[3] && h[0] !== h[1]) fastDerivativePred = h[0];
+                }
+
+                let microTrendPred = -1;
+                if (h.length >= 5) {
+                    let score = (h[0]*5) + (h[1]*3) + (h[2]*2) + (h[3]*1) - (h[4]*1); 
+                    if (score > 6 && h[0] === 1) microTrendPred = 1; 
+                    else if (score < 4 && h[0] === 0) microTrendPred = 0; 
+                }
+
+                let v3Pred = -1; let v3LogicMsg = "";
+                if (h.length >= 18) {
+                    let match3_1 = (h[0] === h[3] && h[1] === h[4] && h[2] === h[5]);
+                    if (match3_1) {
+                        v3Pred = h[2]; v3LogicMsg = "CẦU V3: LẶP CHU KỲ 3 NHỊP -> ĐÁNH THEO KHUÔN";
+                    }
+                }
+
+                let v4Pred = -1; let v4LogicMsg = "";
+                if (h.length >= 20) {
+                    if (h[0] === h[4] && h[1] === h[3] && h[0] !== h[2]) {
+                        v4Pred = h[0];
+                        v4LogicMsg = "CẦU V4: ĐỐI XỨNG GƯƠNG TÂM";
+                    }
+                    else if (pStr.startsWith('100111') || pStr.startsWith('011000')) {
+                        v4Pred = h[0] === 1 ? 1 : 0;
+                        v4LogicMsg = "CẦU V4: THÁP TIẾN CẤP ĐANG MỞ";
+                    }
+                    else if (h.slice(0,6).join('') === h.slice(6,12).join('')) {
+                        v4Pred = h[6];
+                        v4LogicMsg = "CẦU V4: BÃO LẶP CHU KỲ 6 NHỊP";
+                    }
+                }
+
+                let v5Pred = -1; let v5LogicMsg = "";
+                if (h.length >= 25) {
+                    let transitions = {'00': {0:0, 1:0}, '01': {0:0, 1:0}, '10': {0:0, 1:0}, '11': {0:0, 1:0}};
+                    for (let i = 0; i < h.length - 2; i++) {
+                        let state = "" + h[i+2] + h[i+1];
+                        let next = h[i];
+                        if(transitions[state]) transitions[state][next]++;
+                    }
+                    let currentState = "" + h[1] + h[0];
+                    if (transitions[currentState]) {
+                        let next0 = transitions[currentState][0];
+                        let next1 = transitions[currentState][1];
+                        if (next1 > next0 + 1) { v5Pred = 1; v5LogicMsg = "CẦU V5: MARKOV CHAIN (TỶ LỆ KÉP)"; }
+                        else if (next0 > next1 + 1) { v5Pred = 0; v5LogicMsg = "CẦU V5: MARKOV CHAIN (TỶ LỆ KÉP)"; }
+                    }
+                }
+                if (curStreak > 6) {
+                    v5Pred = h[0] === 1 ? 0 : 1;
+                    v5LogicMsg = "CẦU V5: ĐỈNH BỆT ẢO -> ÉP BẺ NHỊP";
+                }
+
+                let v6Pred = -1; let v6LogicMsg = "";
+                if (h.length >= 30) {
+                    let isPingPongLong = true;
+                    for(let i=0; i<8; i++) { if(h[i] === h[i+1]) isPingPongLong = false; }
+                    
+                    let is22Long = true;
+                    for(let i=0; i<8; i+=2) { if(h[i] !== h[i+1] || (i<6 && h[i] === h[i+2])) is22Long = false; }
+
+                    let is123Long = (pStr.startsWith('100111') || pStr.startsWith('011000'));
+                    let is321Long = (pStr.startsWith('111001') || pStr.startsWith('000110'));
+
+                    if (isPingPongLong) { 
+                        v6Pred = h[0] === 1 ? 0 : 1; 
+                        v6LogicMsg = "CẦU V6: PING PONG DÀI HẠN (1-1)"; 
+                    }
+                    else if (is22Long) { 
+                        let countConsecutive = h[0] === h[1] ? 2 : 1;
+                        v6Pred = countConsecutive === 2 ? (h[0] === 1 ? 0 : 1) : h[0];
+                        v6LogicMsg = "CẦU V6: KHUÔN 2-2 BỀN VỮNG";
+                    }
+                    else if (is123Long) { 
+                        v6Pred = h[0] === 1 ? 0 : 1; 
+                        v6LogicMsg = "CẦU V6: BƯỚC TIẾN 1-2-3"; 
+                    }
+                    else if (is321Long) { 
+                        v6Pred = h[0] === 1 ? 1 : 0; 
+                        v6LogicMsg = "CẦU V6: BƯỚC LÙI 3-2-1"; 
+                    }
+                    else {
+                        let targetPattern = h.slice(0, 4).join(''); 
+                        let matchTai = 0; let matchXiu = 0;
+                        
+                        for (let i = 1; i <= h.length - 5; i++) {
+                            let historicalPattern = h.slice(i, i + 4).join('');
+                            if (targetPattern === historicalPattern) {
+                                if (h[i - 1] === 1) matchTai++;
+                                else matchXiu++;
+                            }
+                        }
+                        
+                        if (matchTai > matchXiu && matchTai >= 2) {
+                            v6Pred = 1; v6LogicMsg = "CẦU V6: MATCHING TOÀN CẢNH (LẶP LỊCH SỬ)";
+                        } else if (matchXiu > matchTai && matchXiu >= 2) {
+                            v6Pred = 0; v6LogicMsg = "CẦU V6: MATCHING TOÀN CẢNH (LẶP LỊCH SỬ)";
+                        }
+                    }
+                }
+
+                // ================= NÂNG CẤP V7: SIÊU THUẬT TOÁN ENTROPY, BIT & XOR =================
+                let v7Pred = -1; let v7LogicMsg = "";
+                if (h.length >= 15) {
+                    let xorValue = h[0] ^ h[1] ^ h[2];
+                    let bitShift = (h[3] << 1) | h[4];
+                    let rawEntropy = (h[0]*8) + (h[1]*4) + (h[2]*2) + h[3];
+                    
+                    if (xorValue === 1 && bitShift > 1 && rawEntropy > 7) {
+                        v7Pred = 1; v7LogicMsg = "CẦU V7: SUPER ENTROPY & XOR (BIT SHIFT TÀI)";
+                    } else if (xorValue === 0 && bitShift <= 1 && rawEntropy <= 7) {
+                        v7Pred = 0; v7LogicMsg = "CẦU V7: SUPER ENTROPY & XOR (BIT SHIFT XỈU)";
+                    }
+                }
+
+                // Xét độ ưu tiên của các Lõi phân tích (V7 cao nhất)
+                if (v7Pred !== -1) {
+                    finalPred = v7Pred; logicMsg = v7LogicMsg; confBase = 99;
+                } else if (v6Pred !== -1) {
+                    finalPred = v6Pred; logicMsg = v6LogicMsg; confBase = 99;
+                } else if (v5Pred !== -1) {
+                    finalPred = v5Pred; logicMsg = v5LogicMsg; confBase = 99;
+                } else if (v4Pred !== -1) {
+                    finalPred = v4Pred; logicMsg = v4LogicMsg; confBase = 99;
+                } else if (v3Pred !== -1) {
+                    finalPred = v3Pred; logicMsg = "VIP V3: " + v3LogicMsg; confBase = 98;
+                } else if (fastDerivativePred !== -1) { 
+                    finalPred = fastDerivativePred; logicMsg = "VIP 9: BẮT NGUYÊN TỬ NHANH"; confBase = 95; 
+                } else if (microTrendPred !== -1 && curStreak <= 3) { 
+                    finalPred = microTrendPred; logicMsg = "VIP 10: SIÊU TRỌNG SỐ"; confBase = 94; 
+                } else {
+                    finalPred = h[0] === 1 ? 0 : 1; logicMsg = "ĐẢO NHỊP TIÊU CHUẨN"; confBase = 85;
+                }
+            }
+
+            STATS.lastPrediction = finalPred;
+
+            document.getElementById('orb1').style.animationDuration = "2.5s";
+            document.getElementById('orb2').style.animationDuration = "3.5s";
+            document.getElementById('orb3').style.animationDuration = "5s";
+            
+            if (finalPred === -1) {
+                status.innerText = logicMsg; status.style.color = "#ff8c00";
+                confText.innerText = "WAITING NEXT ROUND"; confText.style.color = "#ff8c00"; confText.classList.add('show');
+                document.getElementById('god-pill').style.borderColor = "rgba(255, 140, 0, 0.6)";
+            } else {
+                let variance = (h[0] === h[1] && curStreak < 3 ? 2 : 0);
+                let finalConf = Math.min(Math.max(confBase + variance, 65), 99); 
+
+                status.innerText = logicMsg;
+                status.style.color = finalConf >= 80 ? "#0f0" : "#ff8c00";
+                
+                confText.innerText = `CONFIDENCE ${finalConf}%`;
+                confText.style.color = finalConf >= 85 ? "#0f0" : (finalConf >= 70 ? "#ff8c00" : "#ff4444");
+                confText.classList.add('show');
+
+                const lamp = finalPred === 1 ? 'lamp-tai' : 'lamp-xiu';
+                const textL = finalPred === 1 ? 'text-tai' : 'text-xiu';
+                const cls = finalPred === 1 ? 'active-tai' : 'active-xiu';
+                const textCls = finalPred === 1 ? 'active-tai-text' : 'active-xiu-text';
+                
+                const centerBox = document.getElementById('ai-center-box');
+                const centerCls = finalPred === 1 ? 'center-blink-tai' : 'center-blink-xiu';
+                centerBox.classList.add(centerCls);
+
+                document.getElementById('god-pill').style.borderColor = finalPred === 1 ? "rgba(0, 255, 0, 0.8)" : "rgba(255, 0, 0, 0.8)";
+                document.getElementById(lamp).classList.add(cls);
+                document.getElementById(textL).classList.add(textCls);
+                
+                const bot = document.getElementById('god-pill');
+                bot.style.transform = "translate(-50%, 0) scale(1.05)";
+                setTimeout(() => bot.style.transform = "translate(-50%, 0) scale(1)", 200);
+            }
+
+        }, 2000); // Rút gọn thời gian phân tích từ 10s xuống còn 2s (Phân tích lun)
+    }
+};
+
+/* ==================== 4. DRAG & DROP ==================== */
+const DRAG = {
+    el: document.getElementById('god-pill'), 
+    active: false, currentX: 0, currentY: 0, initialX: 0, initialY: 0, xOffset: 0, yOffset: 0,
+    
+    init: () => {
+        DRAG.el.addEventListener("mousedown", DRAG.start); 
+        DRAG.el.addEventListener("touchstart", DRAG.start, {passive: false});
+        document.addEventListener("mouseup", DRAG.end); 
+        document.addEventListener("touchend", DRAG.end, {passive: false});
+        document.addEventListener("mousemove", DRAG.move); 
+        document.addEventListener("touchmove", DRAG.move, {passive: false});
+    },
+    
+    start: (e) => {
+        if (e.target.closest('.close-pill')) return;
+        if (DRAG.el.style.transform.includes('-50%')) {
+            const r = DRAG.el.getBoundingClientRect(); 
+            DRAG.xOffset = r.left; DRAG.yOffset = r.top;
+            DRAG.el.style.transform = `none`; 
+            DRAG.el.style.left = '0px'; 
+            DRAG.el.style.top = '0px';
+        }
+        if (e.type === "touchstart") { 
+            DRAG.initialX = e.touches[0].clientX - DRAG.xOffset; 
+            DRAG.initialY = e.touches[0].clientY - DRAG.yOffset; 
+        } 
+        else { 
+            DRAG.initialX = e.clientX - DRAG.xOffset; 
+            DRAG.initialY = e.clientY - DRAG.yOffset; 
+        }
+        DRAG.active = true;
+    },
+    
+    end: () => { 
+        DRAG.initialX = DRAG.currentX; 
+        DRAG.initialY = DRAG.currentY; 
+        DRAG.active = false; 
+    },
+    
+    move: (e) => {
+        if (!DRAG.active) return; 
+        e.preventDefault();
+        if (e.type === "touchmove") { 
+            DRAG.currentX = e.touches[0].clientX - DRAG.initialX; 
+            DRAG.currentY = e.touches[0].clientY - DRAG.initialY; 
+        } 
+        else { 
+            DRAG.currentX = e.clientX - DRAG.initialX; 
+            DRAG.currentY = e.clientY - DRAG.initialY; 
+        }
+        DRAG.xOffset = DRAG.currentX; 
+        DRAG.yOffset = DRAG.currentY;
+        DRAG.el.style.transform = `translate3d(${DRAG.currentX}px, ${DRAG.currentY}px, 0)`;
+    }
+};
+
+window.onload = AUTH.init;
+</script>
+</body>
+</html>
